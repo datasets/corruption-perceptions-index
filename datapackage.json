@@ -139,32 +139,32 @@
           {
             "name": "2012",
             "type": "number",
-            "description": "CPI score for 2012, normalised to 0–10 scale (TI publishes on 0–100; divided by 10 here). 0.0 means the country was not included in the 2012 CPI."
+            "description": "CPI score for 2012, divided by 10 for display; not comparable with 1995–2011 (TI publishes on 0–100). 0.0 means the country was not included in the 2012 CPI."
           },
           {
             "name": "2013",
             "type": "number",
-            "description": "CPI score for 2013, normalised to 0–10 scale. 0.0 means the country was not included in the 2013 CPI."
+            "description": "CPI score for 2013, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2013 CPI."
           },
           {
             "name": "2014",
             "type": "number",
-            "description": "CPI score for 2014, normalised to 0–10 scale. 0.0 means the country was not included in the 2014 CPI."
+            "description": "CPI score for 2014, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2014 CPI."
           },
           {
             "name": "2015",
             "type": "number",
-            "description": "CPI score for 2015, normalised to 0–10 scale. 0.0 means the country was not included in the 2015 CPI."
+            "description": "CPI score for 2015, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2015 CPI."
           },
           {
             "name": "2016",
             "type": "number",
-            "description": "CPI score for 2016, normalised to 0–10 scale. 0.0 means the country was not included in the 2016 CPI."
+            "description": "CPI score for 2016, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2016 CPI."
           },
           {
             "name": "2017",
             "type": "number",
-            "description": "CPI score for 2017, normalised to 0–10 scale. 0.0 means the country was not included in the 2017 CPI."
+            "description": "CPI score for 2017, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2017 CPI."
           }
         ],
         "missingValues": [
