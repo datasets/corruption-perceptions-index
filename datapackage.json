@@ -1,7 +1,7 @@
 {
   "name": "corruption-perceptions-index",
   "title": "Corruption Perceptions Index",
-  "description": "Transparency International’s Corruption Perceptions Index, 1995–2017. Post-2011 scores are divided by 10 for display; this does not make scores across the 2012 methodology break comparable. A value of 0.0 marks non-inclusion, not a measured score.",
+  "description": "Transparency International’s Corruption Perceptions Index scores by country, 1995–2017. Scores from 2012 on use a new method and cannot be compared with earlier years; 0.0 means a country was not covered that year.",
   "licenses": [
     {
       "name": "CC-BY-ND-4.0",
