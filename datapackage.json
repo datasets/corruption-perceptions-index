@@ -1,7 +1,7 @@
 {
   "name": "corruption-perceptions-index",
   "title": "Corruption Perceptions Index",
-  "description": "Transparency International’s Corruption Perceptions Index scores by country, 1995–2017. Scores from 2012 on use a new method and cannot be compared with earlier years; 0.0 means a country was not covered that year.",
+  "description": "New Zealand and Denmark scored 8.9 and 8.8 out of 10 in Transparency International's 2017 Corruption Perceptions Index; Somalia scored 0.9. Scores for about 180 countries, 1995–2017 (a frozen snapshot; scores from 2012 use a new method and are not comparable with earlier years; 0.0 means a country was not covered that year).",
   "licenses": [
     {
       "name": "CC-BY-ND-4.0",
@@ -177,5 +177,140 @@
     "mode": "frozen",
     "snapshot": "2026-12-10"
   },
-  "status": "structured"
+  "status": "structured",
+  "views": [
+    {
+      "name": "cpi-2017-extremes",
+      "title": "New Zealand and Denmark scored 8.9 and 8.8 out of 10 in 2017; Somalia scored 0.9",
+      "resources": [
+        "cpi"
+      ],
+      "specType": "vega-lite",
+      "spec": {
+        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
+        "data": {
+          "url": "data/cpi.csv",
+          "format": {
+            "type": "csv"
+          }
+        },
+        "transform": [
+          {
+            "calculate": "toNumber(datum['2017'])",
+            "as": "score"
+          },
+          {
+            "filter": "datum.score > 0"
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "r_top"
+              }
+            ],
+            "sort": [
+              {
+                "field": "score",
+                "order": "descending"
+              }
+            ]
+          },
+          {
+            "window": [
+              {
+                "op": "rank",
+                "as": "r_bottom"
+              }
+            ],
+            "sort": [
+              {
+                "field": "score",
+                "order": "ascending"
+              }
+            ]
+          },
+          {
+            "filter": "datum.r_top <= 5 || datum.r_bottom <= 5"
+          },
+          {
+            "calculate": "datum.r_top <= 5 ? 'Least corrupt' : 'Most corrupt'",
+            "as": "group"
+          }
+        ],
+        "width": "container",
+        "height": 300,
+        "layer": [
+          {
+            "mark": "bar",
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "score",
+                  "op": "max",
+                  "order": "descending"
+                },
+                "title": null
+              },
+              "x": {
+                "field": "score",
+                "type": "quantitative",
+                "title": "Corruption Perceptions Index score, 2017 (0 = most corrupt, 10 = cleanest)",
+                "scale": {
+                  "domain": [
+                    0,
+                    10
+                  ]
+                }
+              },
+              "color": {
+                "field": "group",
+                "type": "nominal",
+                "legend": null,
+                "scale": {
+                  "domain": [
+                    "Least corrupt",
+                    "Most corrupt"
+                  ],
+                  "range": [
+                    "#2563eb",
+                    "#b91c1c"
+                  ]
+                }
+              }
+            }
+          },
+          {
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 4
+            },
+            "encoding": {
+              "y": {
+                "field": "country",
+                "type": "nominal",
+                "sort": {
+                  "field": "score",
+                  "op": "max",
+                  "order": "descending"
+                }
+              },
+              "x": {
+                "field": "score",
+                "type": "quantitative"
+              },
+              "text": {
+                "field": "score",
+                "type": "quantitative",
+                "format": ".1f"
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
 }

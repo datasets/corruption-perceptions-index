@@ -4,6 +4,12 @@
 
 The Corruption Perceptions Index (CPI) ranks countries and territories by their perceived levels of public-sector corruption, as assessed by experts and business people. Published annually by Transparency International since 1995, the index draws on different assessments and business opinion surveys carried out by independent and reputable institutions. This dataset covers **1995–2017**.
 
+## What stands out
+
+In 2017 New Zealand (8.9) and Denmark (8.8) topped the index on this page's 0–10 scale; Somalia (0.9) and South Sudan (1.2) came last.
+
+This snapshot ends in 2017 and is not refreshed: Transparency International publishes the index under CC BY-ND 4.0 (no adaptations), and later editions are a different 0–100 series, so appending them here would mean re-working the data.
+
 ## Data
 
 Data sourced from [Transparency International](https://www.transparency.org/en/cpi).
