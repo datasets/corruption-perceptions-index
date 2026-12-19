@@ -1,55 +1,37 @@
 <a className="gh-badge" href="https://datahub.io/core/corruption-perceptions-index"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-# Corruption Perceptions Index
+Corruption Perceptions Index scores for about 180 countries every year since 2012, on Transparency International's 0-100 scale, with the 1995-2017 scores kept apart. The US, UK and France scored their lowest since 2012 in 2025; two-thirds of countries score below 50.
 
-The Corruption Perceptions Index (CPI) ranks countries and territories by their perceived levels of public-sector corruption, as assessed by experts and business people. Published annually by Transparency International since 1995, the index draws on different assessments and business opinion surveys carried out by independent and reputable institutions. This dataset covers **1995–2017**.
+The index ranks countries and territories by how corrupt their public sector is perceived to be by experts and business people, combining 13 independent assessments. This is a frozen snapshot of the 2025 edition, published on 10 February 2026 (see Upkeep).
 
 ## What stands out
 
-In 2017 New Zealand (8.9) and Denmark (8.8) topped the index on this page's 0–10 scale; Somalia (0.9) and South Sudan (1.2) came last.
-
-This snapshot ends in 2017 and is not refreshed: Transparency International publishes the index under CC BY-ND 4.0 (no adaptations), and later editions are a different 0–100 series, so appending them here would mean re-working the data.
+- **Long-standing democracies are slipping.** The United States scored 64 in 2025, against 76 in 2015; the UK 70, against 82 in 2017; France 66. All three were at their lowest since the current method began in 2012.
+- **The average is edging down.** The average score fell to a low of 42.5 in 2025, from 43 in 2012; about two-thirds of countries score below 50 in both years.
+- **The top and the bottom.** Denmark (89), Finland (88) and Singapore (84) led in 2025; Somalia and South Sudan (9) and Venezuela (10) came last. Turkey fell furthest since 2012, from 49 to 31.
 
 ## Data
 
-Data sourced from [Transparency International](https://www.transparency.org/en/cpi).
+### data/cpi-2012-2025.csv
 
-> The CPI ranks countries/territories in terms of the degree to which corruption is perceived to exist among public officials and politicians. It draws on different assessments and business opinion surveys carried out by independent and reputable institutions. It captures information about the administrative and political aspects of corruption.
+One row per country and year, 2012-2025 (2,494 rows, 183 countries and territories): name, ISO3 code, region, score (0-100), rank, standard error, number of sources and the 90% confidence interval, exactly as in Transparency International's results workbook. Each country carries the latest name TI uses for it.
 
-### Scale note
+### data/cpi.csv
 
-Scores from **1995–2011** are on a **0–10 scale**. From **2012 onwards**, Transparency International switched to a 0–100 scale; this dataset divides those values by 10 for display. **Rescaling does not make the two methodologies comparable.** Transparency International says only results from 2012 onwards can be compared over time; do not compare scores across the 2012 methodology break. See its [methodology explanation](https://www.transparency.org/en/news/how-cpi-scores-are-calculated) and [contemporaneous 2012 announcement](https://www.transparency.org/en/press/20121205-corruption-still-widely-perceived-as-pervasive).
+The earlier file, kept unchanged for existing users: one row per country with a column for each year 1995-2017 on a 0-10 scale (2012-2017 values divided by 10) and 0.0 where a country was not covered. Names are as in each year's source, so some countries appear under several spellings.
 
-### Missing values
+## Caveats
 
-A score of **0.0** means the country or territory was **not included** in the CPI for that year. This is not a real score — the minimum real CPI score across all years is approximately 1.0.
+- **Compare only from 2012.** Transparency International changed its method in 2012 and says only scores from 2012 on can be compared over time. Do not join the two files into one series.
+- **Small changes are noise.** A move of a point or two is usually within the confidence interval; TI flags only statistically significant changes.
+- **Perceptions, not measured corruption.** Scores reflect expert and business assessments of public-sector corruption.
 
-### Country name consistency
+## Source and licence
 
-Country names are taken verbatim from the original source files for each year. The same country may appear under slightly different spellings across years (for example, Côte d'Ivoire appears as several variants). Users should normalise country names before doing cross-year analysis.
+Source: Transparency International, Corruption Perceptions Index 2025 results workbook (https://images.transparencycdn.org/images/CPI2025_Results.xlsx, sheet "CPI Historical"), retrieved 19 December 2026 and saved in `archiv/`; see https://www.transparency.org/en/cpi/2025. The 1995-2017 file was built earlier from TI's annual releases (`script/corruption-perceptions-index-dataflows.py`).
 
-## Preparation
+Licence: Transparency International states: "Except where otherwise noted, this work is licensed under CC BY-ND 4.0 © Transparency International 2026. Some rights reserved." The 2012-2025 values are reproduced unchanged. Please credit Transparency International.
 
-This is a frozen snapshot covering 1995–2017; there is no scheduled refresh.
+## Upkeep
 
-The data in `data/` is generated by `script/corruption-perceptions-index-dataflows.py`.
-
-Requirements:
-
-- Python 3
-- `pip install dataflows pandas requests beautifulsoup4 PyPDF2 numpy openpyxl`
-
-Run:
-
-```bash
-cd script
-python corruption-perceptions-index-dataflows.py
-```
-
-The script scrapes annual CPI tables from the Transparency International website (1998–2009), downloads Excel files (2010–2016, 2013), and reads from local PDF and XLSX files in `archiv/` (1995–1997, 2012, 2017).
-
-**Note:** Several upstream URLs used by the script (`files.transparency.org`) return 404 as of 2024. The data in `data/cpi.csv` is a static snapshot last generated with data through 2017.
-
-## License
-
-This dataset is made available under the [Creative Commons Attribution-NoDerivatives 4.0 International](https://creativecommons.org/licenses/by-nd/4.0/) license, consistent with Transparency International's terms of use for the CPI data.
+Frozen snapshot of the 2025 edition. TI publishes a new edition each February; to update, download the new results workbook into `archiv/`, point `script/build_2012_2025.py` at it and update the figures quoted here.

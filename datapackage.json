@@ -1,37 +1,100 @@
 {
   "name": "corruption-perceptions-index",
   "title": "Corruption Perceptions Index",
-  "description": "New Zealand and Denmark scored 8.9 and 8.8 out of 10 in Transparency International's 2017 Corruption Perceptions Index; Somalia scored 0.9. Scores for about 180 countries, 1995–2017 (a frozen snapshot; scores from 2012 use a new method and are not comparable with earlier years; 0.0 means a country was not covered that year).",
+  "description": "Corruption Perceptions Index scores for about 180 countries every year since 2012, on Transparency International's 0-100 scale, with the 1995-2017 scores kept apart. The US, UK and France scored their lowest since 2012 in 2025; two-thirds of countries score below 50.",
   "licenses": [
     {
       "name": "CC-BY-ND-4.0",
       "path": "https://creativecommons.org/licenses/by-nd/4.0/",
-      "title": "Creative Commons Attribution-NoDerivatives 4.0"
+      "title": "Transparency International: \"Except where otherwise noted, this work is licensed under CC BY-ND 4.0 © Transparency International 2026. Some rights reserved.\" Values are reproduced unchanged."
     }
   ],
   "sources": [
     {
-      "name": "Transparency International — Corruption Perceptions Index",
-      "path": "https://www.transparency.org/en/cpi",
-      "title": "Transparency International CPI"
+      "title": "Transparency International, Corruption Perceptions Index 2025: results workbook (CPI2025_Results.xlsx, published 10 February 2026)",
+      "path": "https://images.transparencycdn.org/images/CPI2025_Results.xlsx"
     },
     {
-      "name": "Transparency International methodology explanation",
-      "path": "https://www.transparency.org/en/news/how-cpi-scores-are-calculated",
-      "title": "CPI comparability begins in 2012; methodology explanation"
+      "title": "Transparency International, Corruption Perceptions Index",
+      "path": "https://www.transparency.org/en/cpi/2025"
     },
     {
-      "name": "Transparency International 2012 announcement",
-      "path": "https://www.transparency.org/en/press/20121205-corruption-still-widely-perceived-as-pervasive",
-      "title": "5 December 2012: methodology break prevents comparison with 2011"
+      "title": "Transparency International, how CPI scores are calculated (comparability from 2012)",
+      "path": "https://www.transparency.org/en/news/how-cpi-scores-are-calculated"
     }
   ],
   "profile": "data-package",
   "resources": [
     {
+      "path": "data/cpi-2012-2025.csv",
+      "name": "cpi-2012-2025",
+      "title": "CPI scores by country and year, 2012-2025 (0-100)",
+      "mediatype": "text/csv",
+      "format": "csv",
+      "encoding": "utf-8",
+      "schema": {
+        "primaryKey": [
+          "iso3",
+          "year"
+        ],
+        "fields": [
+          {
+            "name": "country",
+            "type": "string",
+            "description": "Country or territory (latest name Transparency International uses)."
+          },
+          {
+            "name": "iso3",
+            "type": "string",
+            "description": "ISO 3166-1 alpha-3 code."
+          },
+          {
+            "name": "year",
+            "type": "year",
+            "description": "CPI edition year."
+          },
+          {
+            "name": "region",
+            "type": "string",
+            "description": "Transparency International region: AME (Americas), AP (Asia Pacific), ECA (Eastern Europe and Central Asia), MENA (Middle East and North Africa), SSA (sub-Saharan Africa), WE/EU (Western Europe and EU)."
+          },
+          {
+            "name": "score",
+            "type": "integer",
+            "description": "CPI score, 0 (highly corrupt) to 100 (very clean)."
+          },
+          {
+            "name": "rank",
+            "type": "integer",
+            "description": "Rank that year (1 = cleanest; tied scores share a rank)."
+          },
+          {
+            "name": "standard_error",
+            "type": "number",
+            "description": "Standard error of the score (2012-2018: as published, rounded)."
+          },
+          {
+            "name": "sources",
+            "type": "integer",
+            "description": "Number of data sources behind the score."
+          },
+          {
+            "name": "lower_ci",
+            "type": "number",
+            "description": "Lower bound of the 90% confidence interval (2012-2018: as published, rounded)."
+          },
+          {
+            "name": "upper_ci",
+            "type": "number",
+            "description": "Upper bound of the 90% confidence interval (2012-2018: as published, rounded)."
+          }
+        ]
+      }
+    },
+    {
       "name": "cpi",
       "path": "data/cpi.csv",
-      "description": "CPI scores for every country/territory included in any edition from 1995 to 2017. Each row is one country. Year columns contain the CPI score for that year, or 0.0 if the country was not included in that edition.",
+      "description": "The earlier file: one row per country, a column per year 1995-2017, 0-10 scale (2012-2017 divided by 10), 0.0 where a country was not covered. Scores before 2012 use an older method and cannot be compared with later ones; for 2012 onwards use cpi-2012-2025.",
       "profile": "tabular-data-resource",
       "encoding": "utf-8",
       "format": "csv",
@@ -170,147 +233,121 @@
         "missingValues": [
           ""
         ]
-      }
+      },
+      "title": "CPI scores 1995-2017 (old file, 0-10 scale)"
     }
   ],
   "upkeep": {
     "mode": "frozen",
-    "snapshot": "2026-12-10"
+    "snapshot": "2026-12-19"
   },
-  "status": "structured",
+  "status": "enriched",
   "views": [
     {
-      "name": "cpi-2017-extremes",
-      "title": "New Zealand and Denmark scored 8.9 and 8.8 out of 10 in 2017; Somalia scored 0.9",
+      "name": "lowest-yet",
+      "title": "The US, UK and France scored their lowest Corruption Perceptions Index since 2012 in 2025",
+      "description": "Corruption Perceptions Index score, 0 (highly corrupt) to 100 (very clean), 2012-2025, the years comparable under Transparency International's current method. US 64, UK 70, France 66 in 2025; Denmark, top in 2025, shown for comparison.",
       "resources": [
-        "cpi"
+        "cpi-2012-2025"
       ],
       "specType": "vega-lite",
       "spec": {
-        "$schema": "https://vega.github.io/schema/vega-lite/v5.json",
-        "data": {
-          "url": "data/cpi.csv",
-          "format": {
-            "type": "csv"
-          }
-        },
+        "width": "container",
+        "height": 340,
         "transform": [
           {
-            "calculate": "toNumber(datum['2017'])",
-            "as": "score"
+            "filter": {
+              "field": "iso3",
+              "oneOf": [
+                "USA",
+                "GBR",
+                "FRA",
+                "DNK"
+              ]
+            }
           },
           {
-            "filter": "datum.score > 0"
+            "calculate": "toNumber(datum.score)",
+            "as": "s"
           },
           {
-            "window": [
-              {
-                "op": "rank",
-                "as": "r_top"
-              }
-            ],
-            "sort": [
-              {
-                "field": "score",
-                "order": "descending"
-              }
-            ]
+            "calculate": "toNumber(datum.year)",
+            "as": "y"
           },
           {
-            "window": [
-              {
-                "op": "rank",
-                "as": "r_bottom"
-              }
-            ],
-            "sort": [
-              {
-                "field": "score",
-                "order": "ascending"
-              }
-            ]
-          },
-          {
-            "filter": "datum.r_top <= 5 || datum.r_bottom <= 5"
-          },
-          {
-            "calculate": "datum.r_top <= 5 ? 'Least corrupt' : 'Most corrupt'",
-            "as": "group"
+            "calculate": "{'USA':'United States','GBR':'United Kingdom','FRA':'France','DNK':'Denmark'}[datum.iso3]",
+            "as": "name"
           }
         ],
-        "width": "container",
-        "height": 300,
-        "layer": [
-          {
-            "mark": "bar",
-            "encoding": {
-              "y": {
-                "field": "country",
-                "type": "nominal",
-                "sort": {
-                  "field": "score",
-                  "op": "max",
-                  "order": "descending"
-                },
-                "title": null
-              },
-              "x": {
-                "field": "score",
-                "type": "quantitative",
-                "title": "Corruption Perceptions Index score, 2017 (0 = most corrupt, 10 = cleanest)",
-                "scale": {
-                  "domain": [
-                    0,
-                    10
-                  ]
-                }
-              },
-              "color": {
-                "field": "group",
-                "type": "nominal",
-                "legend": null,
-                "scale": {
-                  "domain": [
-                    "Least corrupt",
-                    "Most corrupt"
-                  ],
-                  "range": [
-                    "#2563eb",
-                    "#b91c1c"
-                  ]
-                }
-              }
+        "mark": {
+          "type": "line",
+          "strokeWidth": 2.5,
+          "point": true
+        },
+        "encoding": {
+          "x": {
+            "field": "y",
+            "type": "ordinal",
+            "title": null,
+            "axis": {
+              "labelAngle": 0,
+              "labelExpr": "toNumber(datum.label) % 2 === 0 ? datum.label : ''"
             }
           },
-          {
-            "mark": {
-              "type": "text",
-              "align": "left",
-              "dx": 4
-            },
-            "encoding": {
-              "y": {
-                "field": "country",
-                "type": "nominal",
-                "sort": {
-                  "field": "score",
-                  "op": "max",
-                  "order": "descending"
-                }
-              },
-              "x": {
-                "field": "score",
-                "type": "quantitative"
-              },
-              "text": {
-                "field": "score",
-                "type": "quantitative",
-                "format": ".1f"
-              }
+          "y": {
+            "field": "s",
+            "type": "quantitative",
+            "title": "CPI score (0-100, higher is cleaner)",
+            "scale": {
+              "domain": [
+                50,
+                100
+              ]
             }
-          }
-        ]
+          },
+          "color": {
+            "field": "name",
+            "type": "nominal",
+            "title": null,
+            "sort": [
+              "Denmark",
+              "United Kingdom",
+              "France",
+              "United States"
+            ],
+            "scale": {
+              "range": [
+                "#9ca3af",
+                "#1d4ed8",
+                "#7c3aed",
+                "#b91c1c"
+              ]
+            }
+          },
+          "tooltip": [
+            {
+              "field": "name",
+              "title": "Country"
+            },
+            {
+              "field": "y",
+              "title": "Year"
+            },
+            {
+              "field": "s",
+              "title": "Score"
+            }
+          ]
+        }
       }
     }
+  ],
+  "keywords": [
+    "corruption perceptions index",
+    "cpi scores by country",
+    "transparency international",
+    "corruption by country",
+    "public sector corruption",
+    "governance indicators"
   ]
 }
