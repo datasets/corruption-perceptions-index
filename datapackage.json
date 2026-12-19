@@ -1,7 +1,7 @@
 {
   "name": "corruption-perceptions-index",
   "title": "Corruption Perceptions Index",
-  "description": "Corruption Perceptions Index scores for about 180 countries every year since 2012, on Transparency International's 0-100 scale, with the 1995-2017 scores kept apart. The US, UK and France scored their lowest since 2012 in 2025; two-thirds of countries score below 50.",
+  "description": "The US, UK and France scored their lowest Corruption Perceptions Index since 2012 in 2025, and two-thirds of countries score below 50. Scores for about 180 countries every year since 2012 on Transparency International's 0-100 scale, with the 1995-2017 scores kept apart.",
   "licenses": [
     {
       "name": "CC-BY-ND-4.0",
@@ -281,8 +281,7 @@
         ],
         "mark": {
           "type": "line",
-          "strokeWidth": 2.5,
-          "point": true
+          "strokeWidth": 2.5
         },
         "encoding": {
           "x": {

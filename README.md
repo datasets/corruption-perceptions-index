@@ -1,6 +1,6 @@
 <a className="gh-badge" href="https://datahub.io/core/corruption-perceptions-index"><img src="https://badgen.net/badge/icon/View%20on%20datahub.io/orange?icon=https://datahub.io/datahub-cube-badge-icon.svg&label&scale=1.25" alt="badge" /></a>
 
-Corruption Perceptions Index scores for about 180 countries every year since 2012, on Transparency International's 0-100 scale, with the 1995-2017 scores kept apart. The US, UK and France scored their lowest since 2012 in 2025; two-thirds of countries score below 50.
+The US, UK and France scored their lowest Corruption Perceptions Index since 2012 in 2025, and two-thirds of countries score below 50. Scores for about 180 countries every year since 2012 on Transparency International's 0-100 scale, with the 1995-2017 scores kept apart.
 
 The index ranks countries and territories by how corrupt their public sector is perceived to be by experts and business people, combining 13 independent assessments. This is a frozen snapshot of the 2025 edition, published on 10 February 2026 (see Upkeep).
 
