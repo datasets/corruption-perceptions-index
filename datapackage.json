@@ -94,7 +94,7 @@
     {
       "name": "cpi",
       "path": "data/cpi.csv",
-      "description": "The earlier file: one row per country, a column per year 1995-2017, 0-10 scale (2012-2017 divided by 10), 0.0 where a country was not covered. Scores before 2012 use an older method and cannot be compared with later ones; for 2012 onwards use cpi-2012-2025.",
+      "description": "The earlier file: one row per country or territory, a column per year 1995-2017, 0-10 scale (2012-2017 divided by 10), blank where it was not covered. Scores as first published. Scores before 2012 use an older method and cannot be compared with later ones; for 2012 onwards use cpi-2012-2025.",
       "profile": "tabular-data-resource",
       "encoding": "utf-8",
       "format": "csv",
@@ -112,122 +112,122 @@
           {
             "name": "country",
             "type": "string",
-            "description": "Country or territory name as used in the original Transparency International source for that year. Note: the same country may appear under slightly different spellings across years (e.g. multiple variants of Côte d'Ivoire)."
+            "description": "Country or territory, one name for all years. Different spellings in the yearly source tables were merged."
           },
           {
             "name": "1995",
             "type": "number",
-            "description": "CPI score for 1995 on a 0–10 scale (0 = highly corrupt, 10 = very clean). 0.0 means the country was not included in the 1995 CPI."
+            "description": "CPI score for 1995 on a 0–10 scale (0 = highly corrupt, 10 = very clean). Blank means the country was not included in the 1995 CPI."
           },
           {
             "name": "1996",
             "type": "number",
-            "description": "CPI score for 1996 on a 0–10 scale. 0.0 means the country was not included in the 1996 CPI."
+            "description": "CPI score for 1996 on a 0–10 scale. Blank means the country was not included in the 1996 CPI."
           },
           {
             "name": "1997",
             "type": "number",
-            "description": "CPI score for 1997 on a 0–10 scale. 0.0 means the country was not included in the 1997 CPI."
+            "description": "CPI score for 1997 on a 0–10 scale. Blank means the country was not included in the 1997 CPI."
           },
           {
             "name": "1998",
             "type": "number",
-            "description": "CPI score for 1998 on a 0–10 scale. 0.0 means the country was not included in the 1998 CPI."
+            "description": "CPI score for 1998 on a 0–10 scale. Blank means the country was not included in the 1998 CPI."
           },
           {
             "name": "1999",
             "type": "number",
-            "description": "CPI score for 1999 on a 0–10 scale. 0.0 means the country was not included in the 1999 CPI."
+            "description": "CPI score for 1999 on a 0–10 scale. Blank means the country was not included in the 1999 CPI."
           },
           {
             "name": "2000",
             "type": "number",
-            "description": "CPI score for 2000 on a 0–10 scale. 0.0 means the country was not included in the 2000 CPI."
+            "description": "CPI score for 2000 on a 0–10 scale. Blank means the country was not included in the 2000 CPI."
           },
           {
             "name": "2001",
             "type": "number",
-            "description": "CPI score for 2001 on a 0–10 scale. 0.0 means the country was not included in the 2001 CPI."
+            "description": "CPI score for 2001 on a 0–10 scale. Blank means the country was not included in the 2001 CPI."
           },
           {
             "name": "2002",
             "type": "number",
-            "description": "CPI score for 2002 on a 0–10 scale. 0.0 means the country was not included in the 2002 CPI."
+            "description": "CPI score for 2002 on a 0–10 scale. Blank means the country was not included in the 2002 CPI."
           },
           {
             "name": "2003",
             "type": "number",
-            "description": "CPI score for 2003 on a 0–10 scale. 0.0 means the country was not included in the 2003 CPI."
+            "description": "CPI score for 2003 on a 0–10 scale. Blank means the country was not included in the 2003 CPI."
           },
           {
             "name": "2004",
             "type": "number",
-            "description": "CPI score for 2004 on a 0–10 scale. 0.0 means the country was not included in the 2004 CPI."
+            "description": "CPI score for 2004 on a 0–10 scale. Blank means the country was not included in the 2004 CPI."
           },
           {
             "name": "2005",
             "type": "number",
-            "description": "CPI score for 2005 on a 0–10 scale. 0.0 means the country was not included in the 2005 CPI."
+            "description": "CPI score for 2005 on a 0–10 scale. Blank means the country was not included in the 2005 CPI."
           },
           {
             "name": "2006",
             "type": "number",
-            "description": "CPI score for 2006 on a 0–10 scale. 0.0 means the country was not included in the 2006 CPI."
+            "description": "CPI score for 2006 on a 0–10 scale. Blank means the country was not included in the 2006 CPI."
           },
           {
             "name": "2007",
             "type": "number",
-            "description": "CPI score for 2007 on a 0–10 scale. 0.0 means the country was not included in the 2007 CPI."
+            "description": "CPI score for 2007 on a 0–10 scale. Blank means the country was not included in the 2007 CPI."
           },
           {
             "name": "2008",
             "type": "number",
-            "description": "CPI score for 2008 on a 0–10 scale. 0.0 means the country was not included in the 2008 CPI."
+            "description": "CPI score for 2008 on a 0–10 scale. Blank means the country was not included in the 2008 CPI."
           },
           {
             "name": "2009",
             "type": "number",
-            "description": "CPI score for 2009 on a 0–10 scale. 0.0 means the country was not included in the 2009 CPI."
+            "description": "CPI score for 2009 on a 0–10 scale. Blank means the country was not included in the 2009 CPI."
           },
           {
             "name": "2010",
             "type": "number",
-            "description": "CPI score for 2010 on a 0–10 scale. 0.0 means the country was not included in the 2010 CPI."
+            "description": "CPI score for 2010 on a 0–10 scale. Blank means the country was not included in the 2010 CPI."
           },
           {
             "name": "2011",
             "type": "number",
-            "description": "CPI score for 2011 on a 0–10 scale. 0.0 means the country was not included in the 2011 CPI."
+            "description": "CPI score for 2011 on a 0–10 scale. Blank means the country was not included in the 2011 CPI."
           },
           {
             "name": "2012",
             "type": "number",
-            "description": "CPI score for 2012, divided by 10 for display; not comparable with 1995–2011 (TI publishes on 0–100). 0.0 means the country was not included in the 2012 CPI."
+            "description": "CPI score for 2012, divided by 10 for display; not comparable with 1995–2011 (TI publishes on 0–100). Blank means the country was not included in the 2012 CPI."
           },
           {
             "name": "2013",
             "type": "number",
-            "description": "CPI score for 2013, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2013 CPI."
+            "description": "CPI score for 2013, divided by 10 for display; not comparable with 1995–2011. Blank means the country was not included in the 2013 CPI."
           },
           {
             "name": "2014",
             "type": "number",
-            "description": "CPI score for 2014, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2014 CPI."
+            "description": "CPI score for 2014, divided by 10 for display; not comparable with 1995–2011. Blank means the country was not included in the 2014 CPI."
           },
           {
             "name": "2015",
             "type": "number",
-            "description": "CPI score for 2015, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2015 CPI."
+            "description": "CPI score for 2015, divided by 10 for display; not comparable with 1995–2011. Blank means the country was not included in the 2015 CPI."
           },
           {
             "name": "2016",
             "type": "number",
-            "description": "CPI score for 2016, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2016 CPI."
+            "description": "CPI score for 2016, divided by 10 for display; not comparable with 1995–2011. Blank means the country was not included in the 2016 CPI."
           },
           {
             "name": "2017",
             "type": "number",
-            "description": "CPI score for 2017, divided by 10 for display; not comparable with 1995–2011. 0.0 means the country was not included in the 2017 CPI."
+            "description": "CPI score for 2017, divided by 10 for display; not comparable with 1995–2011. Blank means the country was not included in the 2017 CPI."
           }
         ],
         "missingValues": [

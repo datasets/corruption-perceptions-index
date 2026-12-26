@@ -18,7 +18,11 @@ One row per country and year, 2012-2025 (2,494 rows, 183 countries and territori
 
 ### data/cpi.csv
 
-The earlier file, kept unchanged for existing users: one row per country with a column for each year 1995-2017 on a 0-10 scale (2012-2017 values divided by 10) and 0.0 where a country was not covered. Names are as in each year's source, so some countries appear under several spellings.
+The earlier file, for the years before 2012: one row per country or territory with a column for each year 1995-2017, on a 0-10 scale (2012-2017 values divided by 10). A blank means it was not covered that year.
+
+It was tidied on 26 December 2026. Countries that appeared under several spellings (Côte d'Ivoire had seven) now have one row each, which took the file from 252 rows to about 190; years without a score, until then 0.0, are blank; the 2017 world average is gone from among the countries; and the 1995 scores of Pakistan, China and Indonesia, which were missing, were added from Transparency International's 1995 press release. Belgium and Luxembourg shared a score in 1995, and Serbia and Montenegro in 2003 to 2005, so those have rows of their own, as does Yugoslavia.
+
+Scores are as first published. Transparency International later revised 11 of the 2015 scores, among them Mexico (35, now 31) and the Netherlands (87, now 84); the 2012-2025 file has the revised ones.
 
 ## Caveats
 
@@ -28,7 +32,7 @@ The earlier file, kept unchanged for existing users: one row per country with a 
 
 ## Source and licence
 
-Source: Transparency International, Corruption Perceptions Index 2025 results workbook (https://images.transparencycdn.org/images/CPI2025_Results.xlsx, sheet "CPI Historical"), retrieved 19 December 2026 and saved in `archiv/`; see https://www.transparency.org/en/cpi/2025. The 1995-2017 file was built earlier from TI's annual releases (`script/corruption-perceptions-index-dataflows.py`).
+Source: Transparency International, Corruption Perceptions Index 2025 results workbook (https://images.transparencycdn.org/images/CPI2025_Results.xlsx, sheet "CPI Historical"), retrieved 19 December 2026 and saved in `archiv/`; see https://www.transparency.org/en/cpi/2025. The 1995-2017 file was built earlier from TI's annual releases (`script/corruption-perceptions-index-dataflows.py`) and then tidied by hand, so running that script again would undo the changes above.
 
 Licence: Transparency International states: "Except where otherwise noted, this work is licensed under CC BY-ND 4.0 © Transparency International 2026. Some rights reserved." The 2012-2025 values are reproduced unchanged. Please credit Transparency International.
 
