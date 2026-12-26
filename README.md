@@ -22,7 +22,7 @@ The earlier file, for the years before 2012: one row per country or territory wi
 
 It was tidied on 26 December 2026. Countries that appeared under several spellings (Côte d'Ivoire had seven) now have one row each, which took the file from 252 rows to about 190; years without a score, until then 0.0, are blank; the 2017 world average is gone from among the countries; and the 1995 scores of Pakistan, China and Indonesia, which were missing, were added from Transparency International's 1995 press release. Belgium and Luxembourg shared a score in 1995, and Serbia and Montenegro in 2003 to 2005, so those have rows of their own, as does Yugoslavia.
 
-Scores are as first published. Transparency International later revised 11 of the 2015 scores, among them Mexico (35, now 31) and the Netherlands (87, now 84); the 2012-2025 file has the revised ones.
+Scores are as first published (the 2011 ones unrounded). Transparency International later revised 11 of the 2015 scores, among them Mexico (35, now 31) and the Netherlands (87, now 84); the 2012-2025 file has the revised ones.
 
 ## Caveats
 
