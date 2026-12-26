@@ -1,7 +1,7 @@
 {
   "name": "corruption-perceptions-index",
   "title": "Corruption Perceptions Index",
-  "description": "New Zealand and Denmark scored 8.9 and 8.8 out of 10 in Transparency International's 2017 Corruption Perceptions Index; Somalia scored 0.9. Scores for about 180 countries, 1995–2017 (a frozen snapshot; scores from 2012 use a new method and are not comparable with earlier years; blank means a country was not covered that year).",
+  "description": "New Zealand and Denmark scored 8.9 and 8.8 out of 10 in Transparency International's 2017 Corruption Perceptions Index; Somalia scored 0.9. Scores for about 190 countries and territories, 1995–2017 (a frozen snapshot; scores from 2012 use a new method and are not comparable with earlier years; blank means a country was not covered that year).",
   "licenses": [
     {
       "name": "CC-BY-ND-4.0",
@@ -31,7 +31,7 @@
     {
       "name": "cpi",
       "path": "data/cpi.csv",
-      "description": "CPI scores for every country/territory included in any edition from 1995 to 2017. Each row is one country. Year columns contain the CPI score for that year, or blank if the country was not included in that edition.",
+      "description": "CPI scores for every country/territory included in any edition from 1995 to 2017. Each row is one country or territory, except Belgium/Luxembourg, scored together in 1995. Year columns contain the CPI score for that year, or blank if the country was not included in that edition.",
       "profile": "tabular-data-resource",
       "encoding": "utf-8",
       "format": "csv",
