@@ -271,7 +271,7 @@
             "as": "s"
           },
           {
-            "calculate": "toNumber(datum.year)",
+            "calculate": "isDate(datum.year) ? utcyear(datum.year) : toNumber(datum.year)",
             "as": "y"
           },
           {
@@ -279,18 +279,27 @@
             "as": "name"
           }
         ],
-        "mark": {
-          "type": "line",
-          "strokeWidth": 2.5
-        },
         "encoding": {
           "x": {
             "field": "y",
-            "type": "ordinal",
-            "title": null,
+            "type": "quantitative",
+            "scale": {
+              "domain": [
+                2012,
+                2028.5
+              ],
+              "nice": false
+            },
             "axis": {
-              "labelAngle": 0,
-              "labelExpr": "toNumber(datum.label) % 2 === 0 ? datum.label : ''"
+              "title": null,
+              "format": "d",
+              "values": [
+                2012,
+                2015,
+                2020,
+                2025
+              ],
+              "grid": false
             }
           },
           "y": {
@@ -307,37 +316,71 @@
           "color": {
             "field": "name",
             "type": "nominal",
-            "title": null,
-            "sort": [
-              "Denmark",
-              "United Kingdom",
-              "France",
-              "United States"
-            ],
+            "legend": null,
             "scale": {
+              "domain": [
+                "Denmark",
+                "United Kingdom",
+                "France",
+                "United States"
+              ],
               "range": [
-                "#9ca3af",
+                "#8b929d",
                 "#1d4ed8",
                 "#7c3aed",
                 "#b91c1c"
               ]
             }
-          },
-          "tooltip": [
-            {
-              "field": "name",
-              "title": "Country"
+          }
+        },
+        "layer": [
+          {
+            "mark": {
+              "type": "line",
+              "strokeWidth": 2.5
             },
-            {
-              "field": "y",
-              "title": "Year"
-            },
-            {
-              "field": "s",
-              "title": "Score"
+            "encoding": {
+              "tooltip": [
+                {
+                  "field": "name",
+                  "title": "Country"
+                },
+                {
+                  "field": "y",
+                  "title": "Year"
+                },
+                {
+                  "field": "s",
+                  "title": "Score"
+                }
+              ]
             }
-          ]
-        }
+          },
+          {
+            "transform": [
+              {
+                "filter": "datum.y == 2025"
+              },
+              {
+                "calculate": "({'United Kingdom':'UK','United States':'US'}[datum.name] || datum.name) + ' ' + datum.s",
+                "as": "label"
+              }
+            ],
+            "mark": {
+              "type": "text",
+              "align": "left",
+              "dx": 5,
+              "fontSize": 12,
+              "fontWeight": "bold"
+            },
+            "encoding": {
+              "text": {
+                "field": "label",
+                "type": "nominal"
+              }
+            }
+          }
+        ]
       }
     }
   ],
