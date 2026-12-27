@@ -2,7 +2,7 @@
 
 # Corruption Perceptions Index
 
-The Corruption Perceptions Index (CPI) ranks countries and territories by their perceived levels of public-sector corruption, as assessed by experts and business people. Published annually by Transparency International since 1995, the index draws on different assessments and business opinion surveys carried out by independent and reputable institutions. This dataset covers **1995–2017**.
+Rwanda came out cleaner than Italy in the 2017 Corruption Perceptions Index. The index (CPI) ranks countries and territories by their perceived levels of public-sector corruption, as assessed by experts and business people. Published annually by Transparency International since 1995, the index draws on different assessments and business opinion surveys carried out by independent and reputable institutions. This dataset covers **1995–2017**.
 
 ## What stands out
 
